@@ -9,12 +9,14 @@ from .models import SecondaryStructureInfo, SheetStrand, Helix, Site, Heterogen
 from .models import SequenceDBInfo, SequenceDifferenceInfo, ResidueModificationInfo, SequenceInfo
 from .models import NcsMatrix, SsBond, Link, CisPeptide
 from .fetcher import fetch
+from . import compatible
 from .unit import set_unit
 
 
 __all__ = [
     "PdbReader",
     "PdbWriter",
+    "compatible",
     "PdbData",
     "PdbMetaData",
     "Model",
