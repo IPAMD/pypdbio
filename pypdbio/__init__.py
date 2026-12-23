@@ -9,8 +9,14 @@ from .models import SecondaryStructureInfo, SheetStrand, Helix, Site, Heterogen
 from .models import SequenceDBInfo, SequenceDifferenceInfo, ResidueModificationInfo, SequenceInfo
 from .models import NcsMatrix, SsBond, Link, CisPeptide
 from .fetcher import fetch
-from . import compatible
 from .unit import set_unit
+
+
+def __getattr__(name):
+    if name == "compatible":
+        import importlib
+        return importlib.import_module(".compatible", __name__)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 __all__ = [

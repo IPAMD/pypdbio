@@ -1,12 +1,16 @@
 # pylint: disable=missing-module-docstring
 # pylint: disable=missing-function-docstring
 # pylint: disable=protected-access
+import warnings
 from .models import Atom, Chain, Model, PdbData, Residue
 from .unit import unit_config
 
 
 def from_cif(cif_path):
     """Reads the coordinate part of a mmCIF file into a PdbData object."""
+    warnings.warn(
+        "This conversion only reconstructs atom coordinates. Most CIF content is ignored."
+    )
     try:
         from mmcif.io.IoAdapterPy import IoAdapterPy
     except ImportError as exc:
@@ -60,9 +64,9 @@ def from_cif(cif_path):
         residue.add_atom(Atom(
             name=row["auth_atom_id"],
             coord=(
-                float(row["Cartn_x"]),
-                float(row["Cartn_y"]),
-                float(row["Cartn_z"]),
+                float(row["Cartn_x"]) * unit_config.conversion_factor,
+                float(row["Cartn_y"]) * unit_config.conversion_factor,
+                float(row["Cartn_z"]) * unit_config.conversion_factor,
             ),
             temp_factor=float(row["B_iso_or_equiv"]) * unit_config.conversion_factor ** 2,
             occupancy=float(row["occupancy"]),

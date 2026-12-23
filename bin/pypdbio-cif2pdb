@@ -1,0 +1,15 @@
+import argparse
+from pypdbio import PdbWriter, compatible
+
+def convert_cif_to_pdb(cif_file, pdb_file):
+    pdb_data = compatible.from_cif(cif_file)
+    PdbWriter(pdb_file).write(pdb_data)
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="Convert a CIF file to PDB using the compatibility layer."
+    )
+    parser.add_argument("cif_file", help="CIF file to convert.")
+    parser.add_argument("pdb_file", help="Output PDB file.")
+    args = parser.parse_args()
+    convert_cif_to_pdb(args.cif_file, args.pdb_file)
